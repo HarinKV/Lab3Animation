@@ -1,0 +1,34 @@
+﻿<Window x:Class="Lab3Animation.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Lab3Animation"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+
+    <Grid>
+        <Canvas x:Name="RunawayCanvas" Background="Black">
+            <Button x:Name="RunawayButton" 
+                            Content="Попробуй поймать!" 
+                            Width="120" Height="30"
+                            Canvas.Left="50" Canvas.Top="50"/>
+        </Canvas>
+        <Ellipse x:Name="PulsingCircle" Width="200" Height="200" HorizontalAlignment="Right" VerticalAlignment="Center">
+            <Ellipse.Fill>
+                <RadialGradientBrush x:Name="PulseGradient" 
+                                   GradientOrigin="0.5,0.5" 
+                                   Center="0.5,0.5" 
+                                   RadiusX="0.1" 
+                                   RadiusY="0.1">
+                    <GradientStop Color="Red" Offset="0"/>
+                    <GradientStop Color="DarkRed" Offset="0.5"/>
+                    <GradientStop Color="Transparent" Offset="1"/>
+                </RadialGradientBrush>
+            </Ellipse.Fill>
+            <Ellipse.Effect>
+                <BlurEffect Radius="5"/>
+            </Ellipse.Effect>
+        </Ellipse>
+    </Grid>
+</Window>
